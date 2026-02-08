@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clinexa | Hospital Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+    background-image: url('https://images.stockcake.com/public/2/5/1/25161cd2-acdc-4ff7-a59d-1f320220cc6f_large/modern-hospital-corridor-stockcake.jpg'); 
+    background-size: cover;   
+    background-repeat: no-repeat; 
+    background-position: center;  
+    font-family: Arial, sans-serif;
+  }
+
+  .content {
+    padding: 50px;
+    color: white;
+    text-align: center;
+  }
+        /* LOGIN OVERLAY */
+.login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.form-box {
+    width: 320px;
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+.form-box button {
+    width: 100%;
+    padding: 10px;
+    background: #0d4f7b;
+    color: rgb(44, 80, 153);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.form-box
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background-color: #f4f6f7;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #1c4f71, #3282b8);
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 25px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* HERO */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(135deg, #0f4c75, #3282b8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 22px;
+            font-weight: 300;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .buttons {
+            margin-top: 35px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            padding: 14px 32px;
+            margin: 10px;
+            border-radius: 30px;
+            font-size: 16px;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #bbe1fa;
+            color: #0f4c75;
+            font-weight: bold;
+        }
+
+        .btn-secondary {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .buttons a:hover {
+            opacity: 0.85;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 60px;
+        }
+
+        section h2 {
+            text-align: center;
+            color: #0f4c75;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #1f618d;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #0f4c75;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                margin-top: 10px;
+            }
+
+            nav a {
+                margin: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Clinexa</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#login">Login</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div>
+        <h1>Clinexa</h1>
+        <h2><b>Smart Care. Seamless Management</b></h2>
+        <p>
+            Clinexa is a modern hospital management system designed to streamline
+            patient care, appointments, billing, and staff management — all in one
+            secure and efficient platform.
+        </p>
+
+        <div class="buttons">
+            <a href="javascript:void(0)" class="btn-primary" onclick="showForm()">Get Started</a>
+            <a href="#learn-more" class="btn-secondary">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <h2><b>Our Services</b></h2>
+    <div class="container cards">
+        <div class="card">
+            <h3>Patient Management</h3>
+            <p>Complete digital patient records, appointment scheduling, and medical history management.</p>
+        </div>
+
+        <div class="card">
+            <h3>Billing & Reports</h3>
+            <p>Our hospital provides a transparent and hassle-free billing system for patient convenience.All medical bills and reports are accurate, timely, and easily accessible.</p>
+        </div>
+
+        <div class="card">
+            <h3>Emergency & Diagnostics</h3>
+            <p>24/7 emergency services with advanced diagnostic and laboratory support.Accurate and reliable test results are delivered within minimum time.</p>
+        </div>
+
+        <div class="card">
+            <h3>Pharmacy Services</h3>
+            <p>Our in-house pharmacy provides authentic medicines prescribed by doctors. It operates daily to ensure patients have easy access to essential medications without delay.</p>
+        </div>
+
+        <div class="card">
+            <h3>Ambulance Services</h3>
+            <p>The hospital offers emergency ambulance services equipped with necessary medical facilities. Our ambulances ensure safe and timely transportation of patients during emergencies.</p>
+        </div>
+        
+        <div class="card">
+            <h3>Online Appointment</h3>
+            <p>Patients can book appointments online and avoid long waiting times through a smart queue management system.</p>
+    </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+    <h2><b>Why Choose Clinexa</b></h2>
+    <div class="container cards">
+        <div class="card">
+            <h3>Trusted Healthcare</h3>
+            <p>Patient-centered care with high medical standards and ethical practices.</p>
+        </div>
+
+        <div class="card">
+            <h3>Secure System</h3>
+            <p>Data privacy, secure access, and reliable system performance.</p>
+        </div>
+
+        <div class="card">
+            <h3>Modern Infrastructure</h3>
+            <p>Advanced technology with easy-to-use interfaces for staff and patients.</p>
+        </div>
+
+        <div class="card">
+            <h3>Continuous Health Guidance</h3>
+            <p>Post-treatment follow-ups and health tips help patients maintain recovery and prevent future complications.</p>
+        </div>
+
+        <div class="card">
+            <h3>Friendly & Approachable Staff</h3>
+            <p>Our staff is trained to communicate clearly, patiently, and with empathy to make every patient comfortable.</p>
+        </div>
+
+
+        <div class="card">
+            <h3>Convenient Access & Services</h3>
+            <p>Online appointment scheduling, home sample collection, and tele-consultation make healthcare easier for everyone.</p>
+        </div>
+
+
+    </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+    <h2><b>Our Doctors</b></h2>
+    <div class="container cards">
+        <div class="card">
+            <h3>Qualified Professionals</h3>
+            <p>Our doctors hold MBBS, FCPS, MD, and MS degrees with years of experience.</p>
+        </div>
+
+        <div class="card">
+            <h3>Specialized Departments</h3>
+            <p>Experts in cardiology, surgery, pediatrics, gynecology, and diagnostics.</p>
+        </div>
+
+        <div class="card">
+            <h3>Ethical Practice</h3>
+            <p>Continuous training ensures quality treatment and patient safety.</p>
+        </div>
+
+        <div class="card">
+        <ol><h3>DOCTORS LIST:</h3></ol>
+        <li>1. Dr. Ayesha Khan – General Physician
+<p>Expert in routine check-ups, chronic disease management, and preventive care.</p></li>
+        <li>2. Dr. Imran Siddiqui – Cardiologist
+            <p>Specializes in heart diseases, ECG, and cardiac care.</p>
+        </li>
+        <li>Dr. Sana Malik – Pediatrician
+            <p>Focuses on child health, vaccinations, and growth monitoring.</p>
+        </li>
+        <li>Dr. Ahmed Raza – Orthopedic Surgeon
+            <p>Expert in bone, joint, and musculoskeletal treatments and surgeries.</p>
+        </li>
+        </div>
+
+        <div class="card">
+<ol><h3>SPECIAL DOCTORS:</h3></ol>
+<li> Dr. Maria Ali – Gynecologist & Obstetrician
+<p>Specializes in women’s health, prenatal care, and delivery services.</p></li>
+<li> Dr. Kamran Qureshi – ENT Specialist
+<p>Handles ear, nose, and throat disorders and surgeries.</p></li>
+<li> Dr. Fariha Shah – Dermatologist
+<p>Focuses on skin, hair, and cosmetic dermatology treatments.</p></li>
+<li> Dr. Bilal Hussain – Neurologist
+<p>Specialist in brain, nerve, and neurological disorder treatments.</p></li>
+        </div>
+    </div>
+</section>
+
+<!-- LEARN MORE SECTION -->
+<section id="learn-more">
+    <h2><b>Learn More About Clinexa</b></h2>
+    <div class="container cards">
+        <div class="card">
+            <h3>Comprehensive Patient Management</h3>
+            <p>Track patient records, appointments, and medical history efficiently. Reduce paperwork and errors with digital record-keeping.</p>
+        </div>
+
+        <div class="card">
+            <h3>Advanced Billing & Analytics</h3>
+            <p>Automated billing, invoices, and insurance processing. Generate reports and insights to improve hospital performance.</p>
+        </div>
+
+        <div class="card">
+            <h3>Staff & Resource Management</h3>
+            <p>Manage doctors, nurses, and staff schedules seamlessly. Monitor inventory, equipment, and hospital resources in real-time.</p>
+        </div>
+
+        <div class="card">
+            <h3>Secure & Reliable System</h3>
+            <p>Ensure patient data security with encrypted storage and restricted access. Clinexa complies with healthcare regulations for safety and privacy.</p>
+        </div>
+
+        <div class="card">
+            <h3>Online Appointments & Patient Portal</h3>
+            <p>Patients can book appointments online and access their medical history. Improves convenience and patient satisfaction.</p>
+        </div>
+
+        <div class="card">
+            <h3>24/7 Support & Updates</h3>
+            <p>Reliable support for hospital staff and continuous system updates for improved efficiency and features.</p>
+        </div>
+    </div>
+</section>
+<!-- FINAL SECTION / FOOTER CONTENT -->
+<section style="background-color:#0f4c75; color:white; padding:60px 40px;">
+    <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:30px;">
+
+        <!-- ABOUT -->
+        <div>
+            <h3 style="margin-bottom:15px;">About Clinexa</h3>
+            <p style="line-height:1.7; font-size:15px;">
+                Clinexa is a smart hospital management system designed to improve
+                healthcare operations, patient experience, and administrative efficiency
+                through secure and modern digital solutions.
+            </p>
+        </div>
+
+        <!-- CONTACT -->
+        <div>
+            <h3 style="margin-bottom:15px;">Contact Us</h3>
+            <p>📍 Defence, Karachi</p>
+            <p>📞 +92 300 1234567</p>
+            <p>✉️ support@clinexa.com</p>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div>
+            <h3 style="margin-bottom:15px;">Quick Links</h3>
+            <p><a href="#home" style="color:white; text-decoration:none;">Home</a></p>
+            <p><a href="#services" style="color:white; text-decoration:none;">Services</a></p>
+            <p><a href="#doctors" style="color:white; text-decoration:none;">Doctors</a></p>
+            <p><a href="#login" style="color:white; text-decoration:none;">Login</a></p>
+        </div>
+
+        <!-- WORKING HOURS -->
+        <div>
+            <h3 style="margin-bottom:15px;">Working Hours</h3>
+            <p>Mon – Fri: 9:00 AM – 8:00 PM</p>
+            <p>Saturday: 10:00 AM – 5:00 PM</p>
+            <p>Sunday: Emergency Only</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- LOGIN OVERLAY -->
+<div class="login-overlay" id="loginOverlay">
+    <div class="form-box">
+        <h2>Login to Clinexa</h2>
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <button>Login</button>
+        <button class="close-btn" onclick="hideForm()">Close</button>
+    </div>
+</div>
+<script>
+function showForm(){
+    document.getElementById("loginOverlay").style.display = "flex";
+}
+
+function hideForm(){
+    document.getElementById("loginOverlay").style.display = "none";
+}
+</script>
+    
+<footer>
+    © 2025 Clinexa Hospital Management System | All Rights Reserved
+</footer>
+
+</body>
+</html>
